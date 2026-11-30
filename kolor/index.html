@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zmiana koloru tła</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 1.5rem;
+      border: 0;
+      background: #fff;
+      color: #000;
+      font: 600 clamp(1.25rem, 4vw, 2rem) system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      background: #000;
+      color: #fff;
+    }
+
+    button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -8px;
+    }
+  </style>
+</head>
+<body>
+  <button type="button" aria-pressed="false">Czarne tło</button>
+  <script>
+    const toggle = document.querySelector('button');
+
+    toggle.addEventListener('click', () => {
+      const isBlack = toggle.getAttribute('aria-pressed') === 'true';
+      toggle.setAttribute('aria-pressed', String(!isBlack));
+    });
+  </script>
+</body>
+</html>
